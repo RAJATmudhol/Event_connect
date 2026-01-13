@@ -33,11 +33,12 @@ public class AuthController {
         User user = userRepo.findByEmail(req.getEmail())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        if (!user.getPassword().equals(req.getPassword())) {
-            return ResponseEntity.badRequest().body("Invalid password");
-        }
+		        if (!user.getPassword().equals(req.getPassword())) {
+		            return ResponseEntity.badRequest().body("Invalid password");
+		        }
 
         String token = jwtUtil.generateToken(user.getEmail());
+        
         return ResponseEntity.ok(new LoginResponse(token, user.getEmail()));
     }
 

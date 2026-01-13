@@ -46,6 +46,6 @@ public class DataLoader implements CommandLineRunner {
             eventRepo.save(event);
         }
 
-        System.out.println("✅ 5 Events with seats created on startup!");
+        System.out.println("5 events added ");
     }
 }

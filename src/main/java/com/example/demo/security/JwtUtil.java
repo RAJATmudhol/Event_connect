@@ -8,8 +8,8 @@ import java.util.Date;
 
 @Component
 public class JwtUtil {
-    private final String SECRET = "my_super_secret_key_1234567890123456"; // 32+ chars
-    private final long EXPIRATION = 15 * 60 * 1000; // 15 min
+    private final String SECRET = "my_super_secret_key_1234567890123456"; 
+    private final long EXPIRATION = 15 * 60 * 1000; 
 
     public String generateToken(String email) {
         return Jwts.builder()
